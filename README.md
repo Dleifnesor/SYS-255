@@ -2,17 +2,7 @@
 
 A web-based interface for quickly cloning Proxmox virtual machine templates. This tool provides a simple, user-friendly dashboard for system administrators to rapidly deploy VMs from pre-configured templates.
 
-## Features
-
-- 🖥️ **Web-based Interface** - Clone VMs through an intuitive web dashboard
-- 🔒 **Security-focused** - Input validation, command sanitization, and sudo restrictions
-- ⚡ **Fast Deployment** - Clone VMs in seconds with pre-configured templates
-- 📊 **Real-time VM List** - Live display of all VMs with auto-refresh
-- 🎯 **Template Support** - Pre-configured for common VM types
-- ✅ **Full or Linked Clones** - Choose between independent or linked copies
-- 🚀 **Auto-start Option** - Optionally start VMs immediately after cloning
-
-## Available Templates
+## Templates
 
 | VM ID | Template Name | Purpose |
 |-------|---------------|---------|
@@ -423,38 +413,3 @@ qm resize <vmid> scsi0 +20G
 # Create snapshot
 qm snapshot <vmid> <snapshot-name>
 ```
-
-## Contributing
-
-Contributions welcome! Please:
-
-1. Test changes thoroughly in a lab environment
-2. Follow existing code style
-3. Document any new features
-4. Consider security implications
-
-## License
-
-MIT License - Use at your own risk in production environments.
-
-## Support
-
-For issues and questions:
-- Check Proxmox documentation: https://pve.proxmox.com/wiki/
-- Review Apache/PHP logs
-- Verify Proxmox cluster health
-- Test commands manually via CLI first
-
-## Changelog
-
-### Version 1.0
-- Initial release
-- Support for 5 template types
-- Full and linked clone support
-- Real-time VM list
-- Basic security features
-- Auto-start option
-
-## Acknowledgments
-
-Built for Proxmox VE environments to streamline VM deployment workflows.
