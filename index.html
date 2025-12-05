@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Proxmox VM Cloning Interface</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🖥️ Proxmox VM Cloning Interface</h1>
+            <p class="subtitle">Quickly clone virtual machine templates</p>
+        </header>
+
+        <main>
+            <div class="card">
+                <h2>Clone Virtual Machine</h2>
+                
+                <form id="cloneForm" method="POST" action="clone.php">
+                    <div class="form-group">
+                        <label for="template">Select Template:</label>
+                        <select id="template" name="template" required>
+                            <option value="">-- Choose a template --</option>
+                            <option value="100">VM 100 - Windows 11</option>
+                            <option value="101">VM 101 - Kali Linux</option>
+                            <option value="102">VM 102 - Rocky Linux</option>
+                            <option value="150">VM 150 - Windows Server 2025</option>
+                            <option value="200">VM 200 - VyOS Router</option>
+                        </select>
+                        <small class="help-text">Select the template VM to clone from</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="newid">New VM ID:</label>
+                        <input type="number" id="newid" name="newid" min="201" max="999" required placeholder="e.g., 301">
+                        <small class="help-text">Enter a unique VM ID (recommended: 201-999)</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="name">VM Name (optional):</label>
+                        <input type="text" id="name" name="name" placeholder="e.g., web-server-01">
+                        <small class="help-text">Human-readable name for the new VM</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="storage">Storage (optional):</label>
+                        <input type="text" id="storage" name="storage" placeholder="e.g., local-lvm">
+                        <small class="help-text">Leave empty to use default storage</small>
+                    </div>
+
+                    <div class="form-group checkbox-group">
+                        <label>
+                            <input type="checkbox" id="fullClone" name="fullClone" value="1" checked>
+                            Full Clone (recommended)
+                        </label>
+                        <small class="help-text">Creates an independent copy of the VM</small>
+                    </div>
+
+                    <div class="form-group checkbox-group">
+                        <label>
+                            <input type="checkbox" id="startAfterClone" name="startAfterClone" value="1">
+                            Start VM after cloning
+                        </label>
+                        <small class="help-text">Automatically starts the VM when cloning completes</small>
+                    </div>
+
+                    <button type="submit" class="btn-primary">🚀 Clone VM</button>
+                    <button type="button" id="refreshBtn" class="btn-secondary">🔄 Refresh VM List</button>
+                </form>
+            </div>
+
+            <div class="card" id="outputCard" style="display:none;">
+                <h2>Operation Output</h2>
+                <div id="output" class="output"></div>
+            </div>
+
+            <div class="card">
+                <h2>📋 Existing VMs</h2>
+                <div id="vmList" class="vm-list">
+                    <p class="loading">Loading VM list...</p>
+                </div>
+            </div>
+
+            <div class="card info-card">
+                <h3>ℹ️ Quick Reference</h3>
+                <ul>
+                    <li><strong>VM 100:</strong> Windows 11 - General purpose desktop</li>
+                    <li><strong>VM 101:</strong> Kali Linux - Security testing platform</li>
+                    <li><strong>VM 102:</strong> Rocky Linux - Enterprise server</li>
+                    <li><strong>VM 150:</strong> Windows Server 2025 - Domain controller</li>
+                    <li><strong>VM 200:</strong> VyOS - Network router/firewall</li>
+                </ul>
+                <p class="note">💡 <strong>Tip:</strong> Use VM IDs 201-999 for clones to keep templates separate</p>
+            </div>
+        </main>
+
+        <footer>
+            <p>Proxmox VM Cloning Interface | System Administration Tool</p>
+        </footer>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
